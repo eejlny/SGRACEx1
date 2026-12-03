@@ -49,17 +49,3 @@ description.
 The readers, quantisers and writers it calls are in sgrace_read_write.cpp. The
 `model` instruction bits are explained at the top of `sgrace_main.cpp`.
 
-## Verification of the merge
-
-The merge was checked against the previous 13-file version with g++, the
-open-source Xilinx `ap_int` headers and the C-simulation shims from
-`sgrace_clean/test/csim_shim`:
-
-- With comments and whitespace removed, the old and new `.cpp` files contain
-  exactly the same code lines. `sgrace_core.h` differs from `sgrace_kernel.h`
-  only in its include-guard name, and `sgrace_main.h` is byte-identical.
-- Both versions define the same 74 kernel functions, and each function
-  compiles to identical machine code (`-O0`, ignoring the positions of
-  addresses and constants). This was checked for the default build and for
-  `GAT_ENABLE=1`, `GAT_ENABLE=1 GATV2=1`, `qbits=1`, `GAT_ENABLE=1 qbits=1`,
-  `SPMM_BLOCK=4` and `LINEAR_ENABLE=0`.
