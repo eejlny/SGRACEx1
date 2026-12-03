@@ -1,8 +1,6 @@
 # SGRACE kernel – source layout
 
-The kernel is in 4 `.cpp` files and 2 headers, grouped by stage. The code is the
-same as in the previous 13-file version. Functions were only moved between files,
-and every `#pragma HLS` line is unchanged.
+The kernel is in 4 `.cpp` files and 2 headers, grouped by stage. 
 
 ## How the files are connected
 
